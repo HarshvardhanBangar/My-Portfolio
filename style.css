@@ -1,0 +1,251 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Changed font to 'Inter' */
+}
+
+body {
+    background-color: #f7f7f7; /* Light background */
+    color: #333333; /* Dark text for contrast */
+    scroll-behavior: smooth;
+}
+
+/* VARIABLES */
+:root {
+    --primary-color: #007acc; /* Deep Sky Blue accent */
+    --text-color: #333333;
+    --background-light: #ffffff;
+    --background-dark: #eeeeee;
+    --border-light: #cccccc;
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--background-light);
+    box-shadow: var(--shadow-subtle);
+    position: fixed;
+    top: 0;
+    z-index: 200;
+}
+
+header .logo {
+    font-size: 26px;
+    font-weight: 800; /* Bolder logo */
+    color: var(--primary-color);
+}
+
+header nav a {
+    color: var(--text-color);
+    margin-left: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Underline effect for navigation */
+header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--primary-color);
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 180px 20px 100px;
+    background: var(--background-light);
+    color: var(--text-color);
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 5px solid var(--primary-color); /* Thicker border */
+    box-shadow: 0 0 0 8px var(--background-dark); /* Subtle layered shadow */
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--primary-color);
+}
+
+.hero p {
+    font-size: 20px;
+    color: #555555;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 35px;
+    display: inline-block;
+    padding: 12px 32px;
+    background: var(--primary-color);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px; /* Slightly squarer button */
+    font-weight: 600;
+    font-size: 17px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 122, 204, 0.4);
+}
+
+.btn:hover {
+    background: #0066b3; /* Darker shade on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 122, 204, 0.6);
+}
+
+/* SECTIONS */
+.about, .projects, .certificates, .contact {
+    padding: 100px 40px;
+    text-align: center;
+    background-color: var(--background-dark); /* Subtle alternating background */
+    color: var(--text-color);
+}
+
+/* Make 'about' and 'contact' sections background light for contrast */
+.about, .contact {
+    background-color: var(--background-light);
+}
+
+h2 {
+    font-size: 34px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.about p {
+    max-width: 900px;
+    margin: 25px auto;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #555555;
+}
+
+/* PROJECT CARDS */
+.project-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-top: 40px;
+}
+
+.project-card {
+    background: var(--background-light);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 122, 204, 0.15); /* Primary color shadow on hover */
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* CERTIFICATES */
+.cert-grid {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: 40px;
+}
+
+.cert-card {
+    background: var(--background-light);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 122, 204, 0.15);
+}
+
+.cert-card img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cert-card img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 10px rgba(0, 122, 204, 0.3);
+}
+
+/* CONTACT */
+.contact p {
+    font-size: 18px;
+    margin: 15px 0;
+    color: #555555;
+}
+
+.contact a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--text-color); /* Dark footer */
+    color: var(--background-light);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
